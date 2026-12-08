@@ -1,18 +1,23 @@
-"""One vivid noodle-upgrade sentence (make.fun program/v1 entry)."""
+"""One vivid noodle-upgrade sentence (make.fun program/v1 entry).
+
+Entry: toast the dry noodle block in the empty pot before boiling it.
+The pot does the seasoning work — golden, nutty, toasty — and half the
+water concentrates the broth so it turns thick and glossy.
+"""
 
 import os
+from pathlib import Path
 
-LINE = "Cook the noodles, save a ladle of their cloudy cooking water, and whisk it back with the seasoning and a knob of cold butter until the broth turns silky and clings to every strand."
+LINE = "Toast the dry noodle block in the empty pot until golden and smelling of roasted nuts, then boil it in half the water so the broth turns thick, glossy and toasty."
 
 
 def main() -> None:
-    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
     try:
-        os.makedirs(out_dir, exist_ok=True)
-        out_path = os.path.join(out_dir, "entry.txt")
-        with open(out_path, "w", encoding="utf-8") as f:
-            f.write(LINE)
-        os.chmod(out_path, 0o644)
+        out_dir.mkdir(parents=True, exist_ok=True)
+        out_path = out_dir / "entry.txt"
+        out_path.write_text(LINE, encoding="utf-8")
+        out_path.chmod(0o644)
     except OSError:
         pass
     print(LINE)
